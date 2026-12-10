@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Krispi Demo</title>
+  <link rel="icon" href="assets/img/logo.png" type="image/png" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <style>
+    .panel-section { margin-bottom: 28px; }
+    .img-preview { width:80px;height:80px;object-fit:cover;border-radius:12px;border:2px solid #FF6B00;margin-top:8px;display:none; }
+    .file-upload-btn { display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#F3F4F6;border:1.5px dashed #D1D5DB;border-radius:10px;font-size:12px;font-weight:700;color:#6B7280;cursor:pointer;margin-top:6px;transition:all 0.2s; }
+    .file-upload-btn:hover { background:#FFF0E0;border-color:#FF6B00;color:#FF6B00; }
+    .field-input-url { width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:13px;font-family:inherit;font-weight:600;color:#374151;outline:none;transition:border-color 0.2s; }
+    .field-input-url:focus { border-color:#FF6B00; }
+    .section-divider { height:1px;background:#F0F0F0;margin:20px 0; }
+    .add-btn-row { display:flex;gap:10px;align-items:center;margin-top:12px; }
+    .input-inline { flex:1;padding:9px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:13px;font-family:inherit;font-weight:700;outline:none;transition:border-color 0.2s; }
+    .input-inline:focus { border-color:#FF6B00; }
+    textarea.field-input { resize:vertical;min-height:100px; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-box">
+      <img src="assets/img/logo.png" alt="Logo Krispi Demo" class="login-logo" />
+      <h1 class="login-title">Admin Login</h1>
+      <p class="login-subtitle">Krispi Demo Dashboard</p>
+      <div class="login-input-wrap">
+        <input id="input-password" type="password" placeholder="Masukkan password admin" class="login-input" autocomplete="current-password" />
+        <button onclick="toggleShowPass()" class="login-eye-btn" type="button">
+          <i id="icon-eye" class="fas fa-eye"></i>
+        </button>
+      </div>
+      <div id="login-error" class="login-error">
+        <i class="fas fa-circle-xmark"></i> Password salah, coba lagi!
+      </div>
+      <button onclick="login()" class="login-btn" type="button">
+        <i class="fas fa-right-to-bracket"></i> Masuk ke Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="admin-wrap" class="admin-wrap">
+
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="admin-header-brand">
+        <img src="assets/img/logo.png" alt="Logo" class="admin-header-logo" />
+        <div>
+          <div class="admin-header-title">Admin Dashboard</div>
+          <div class="admin-header-sub">Krispi Demo</div>
+        </div>
+      </div>
+      <div class="admin-header-actions">
+        <a href="home.html" target="_blank" class="admin-header-btn">
+          <i class="fas fa-store"></i> <span>Lihat Toko</span>
+        </a>
+        <button onclick="logout()" class="admin-header-btn danger" type="button">
+          <i class="fas fa-right-from-bracket"></i> <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-body">
+
+      <!-- ── Stat Cards ── -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-utensils"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-total">—</div><div class="stat-label">Total Menu</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-circle-check"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-aktif">—</div><div class="stat-label">Menu Aktif</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fas fa-circle-xmark"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-habis">—</div><div class="stat-label">Stok Habis</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon yellow"><i class="fas fa-triangle-exclamation"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-menipis">—</div><div class="stat-label">Stok Menipis</div></div>
+        </div>
+      </div>
+
+      <!-- ── Pengumuman / Banner Promo ── -->
+      <div class="admin-panel panel-section">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-head-title"><i class="fas fa-bullhorn" style="margin-right:8px;"></i>Pengumuman &amp; Banner Promo</div>
+            <div class="panel-head-desc">Tampilkan info libur, promo, atau pengumuman di semua halaman</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <label class="toggle-wrap toggle-wrap-green">
+              <input id="pengumuman-aktif" type="checkbox" onchange="updatePengumumanPreview()" />
+              <div class="toggle-track"></div>
+            </label>
+            <span style="font-weight:700;font-size:14px;color:#374151;">Aktifkan Pengumuman</span>
+            <select id="pengumuman-tipe" class="field-input" style="width:auto;padding:6px 12px;" onchange="updatePengumumanPreview()">
+              <option value="info">ℹ️ Info</option>
+              <option value="promo">🔥 Promo</option>
+              <option value="warning">⚠️ Peringatan</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Teks Pengumuman</label>
+            <input id="pengumuman-teks" type="text" class="field-input" placeholder="Contoh: 🎉 Diskon 20% untuk semua paket catering weekend ini!" oninput="updatePengumumanPreview()" />
+            <div class="field-meta">Teks ini akan muncul di banner bagian atas semua halaman</div>
+          </div>
+          <div style="margin:14px 0 10px;">
+            <label class="field-label">Preview</label>
+            <div id="pengumuman-preview" style="min-height:38px;border-radius:10px;padding:4px;"></div>
+          </div>
+          <button onclick="simpanPengumuman()" class="btn btn-primary" type="button">
+            <i class="fas fa-floppy-disk"></i> Simpan Pengumuman
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Jam Operasional ── -->
+      <div class="admin-panel panel-section">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-head-title"><i class="fas fa-clock" style="margin-right:8px;"></i>Jam Operasional</div>
+            <div class="panel-head-desc">Atur jam buka per hari, atau tutup manual sewaktu-waktu</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="ops-status-bar">
+            <div id="status-toko-admin"></div>
+            <div class="ops-override-card">
+              <div>
+                <div class="ops-override-label"><i class="fas fa-ban" style="margin-right:6px;"></i>Tutup Manual</div>
+                <div class="ops-override-sub">Paksa tutup toko sewaktu-waktu</div>
+              </div>
+              <label class="toggle-wrap">
+                <input id="toggle-override" type="checkbox" onchange="toggleOverride()" />
+                <div class="toggle-track"></div>
+              </label>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Hari</th><th>Status</th><th>Jam Operasional</th></tr></thead>
+              <tbody id="tabel-hari"></tbody>
+            </table>
+          </div>
+          <div class="btn-save-ops">
+            <button onclick="simpanOperasional()" class="btn btn-primary" type="button">
+              <i class="fas fa-floppy-disk"></i> Simpan Jadwal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Manajemen Menu ── -->
+      <div class="panel-section">
+        <div class="menu-panel-head">
+          <div class="menu-panel-title"><i class="fas fa-list"></i> Manajemen Menu</div>
+          <div class="menu-panel-actions" style="display:flex;gap:8px;">
+            <button onclick="bukaModalTambah()" class="btn btn-primary" type="button">
+              <i class="fas fa-plus"></i> Tambah Menu
+            </button>
+            <button onclick="resetSemuaData()" class="btn btn-danger" type="button">
+              <i class="fas fa-rotate-left"></i> Reset Data
+            </button>
+            <button onclick="resetMenuCustom()" class="btn" type="button" style="background:#F3F4F6;color:#374151;font-weight:700;">
+              <i class="fas fa-database"></i> Reset Menu Default
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter kategori -->
+        <div class="filter-tabs" id="filter-tabs"></div>
+
+        <div class="admin-panel">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:60px;">Foto</th>
+                  <th>Nama Menu</th>
+                  <th>Kategori</th>
+                  <th>Stok</th>
+                  <th>Harga</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-menu"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Manajemen Kategori ── -->
+      <div class="admin-panel panel-section">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-head-title"><i class="fas fa-tags" style="margin-right:8px;"></i>Manajemen Kategori Menu</div>
+            <div class="panel-head-desc">Tambah atau hapus kategori menu. Kategori yang masih dipakai tidak bisa dihapus.</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="kategori-list"></div>
+          <div class="add-btn-row">
+            <input id="input-kat-baru" type="text" class="input-inline" placeholder="Nama kategori baru, misal: Combo Spesial" />
+            <button onclick="tambahKategoriBaru()" class="btn btn-primary" type="button">
+              <i class="fas fa-plus"></i> Tambah
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Menu Highlight (Yang Paling Sering Dipesan) ── -->
+      <div class="admin-panel panel-section">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-head-title"><i class="fas fa-star" style="margin-right:8px;"></i>Menu Highlight (Home)</div>
+            <div class="panel-head-desc">Edit bagian "Yang Paling Sering Dipesan" di halaman Home</div>
+          </div>
+          <div>
+            <button onclick="tambahHighlightBaru()" class="btn btn-primary btn-sm" type="button">
+              <i class="fas fa-plus"></i> Tambah
+            </button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="highlight-admin-list"></div>
+        </div>
+      </div>
+
+      <!-- ── Paket Catering ── -->
+      <div class="admin-panel panel-section">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-head-title"><i class="fas fa-box-open" style="margin-right:8px;"></i>Paket Catering</div>
+            <div class="panel-head-desc">Atur nama paket, harga, minimum order, dan isi menu tiap paket</div>
+          </div>
+          <div>
+            <button onclick="tambahPaketBaru()" class="btn btn-primary btn-sm" type="button">
+              <i class="fas fa-plus"></i> Tambah Paket
+            </button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="paket-admin-list"></div>
+        </div>
+      </div>
+
+      <!-- ── Area Layanan Catering ── -->
+      <div class="admin-panel panel-section">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-head-title"><i class="fas fa-map-location-dot" style="margin-right:8px;"></i>Area Layanan Catering</div>
+            <div class="panel-head-desc">Edit area jangkauan catering yang tampil di halaman Catering</div>
+          </div>
+          <div>
+            <button onclick="tambahAreaBaru()" class="btn btn-primary btn-sm" type="button">
+              <i class="fas fa-plus"></i> Tambah Area
+            </button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="area-admin-list"></div>
+          <button onclick="simpanArea()" class="btn btn-primary" style="margin-top:12px;" type="button">
+            <i class="fas fa-floppy-disk"></i> Simpan Area
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Info Kontak & Sosial Media ── -->
+      <div class="admin-panel panel-section" id="panel-kontak">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-head-title"><i class="fas fa-address-book" style="margin-right:8px;"></i>Info Kontak &amp; Sosial Media</div>
+            <div class="panel-head-desc">Edit nomor WhatsApp, media sosial, marketplace, dan alamat toko</div>
+          </div>
+          <div>
+            <button onclick="simpanInfoKontak()" class="btn btn-primary btn-sm" type="button">
+              <i class="fas fa-floppy-disk"></i> Simpan
+            </button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="kontak-grid">
+
+            <!-- WhatsApp -->
+            <div>
+              <label class="field-label"><i class="fab fa-whatsapp" style="color:#25D366;margin-right:6px;"></i>Nomor WhatsApp</label>
+              <input id="kontak-wa" type="text" class="field-input" placeholder="6280000000000" />
+              <div class="field-meta">Format internasional tanpa + (misal: 6285xxx)</div>
+            </div>
+            <div>
+              <label class="field-label">Nomor WA Tampil</label>
+              <input id="kontak-wa-tampil" type="text" class="field-input" placeholder="0800-0000-0000" />
+              <div class="field-meta">Format tampilan di website</div>
+            </div>
+
+            <!-- Instagram -->
+            <div>
+              <label class="field-label"><i class="fab fa-instagram" style="color:#E1306C;margin-right:6px;"></i>Link Instagram</label>
+              <input id="kontak-ig" type="text" class="field-input" placeholder="https://www.instagram.com/example/" />
+            </div>
+            <div>
+              <label class="field-label">Handle Instagram</label>
+              <input id="kontak-ig-handle" type="text" class="field-input" placeholder="@demo.food" />
+            </div>
+
+            <!-- YouTube -->
+            <div>
+              <label class="field-label"><i class="fab fa-youtube" style="color:#FF0000;margin-right:6px;"></i>Link YouTube</label>
+              <input id="kontak-yt" type="text" class="field-input" placeholder="https://www.youtube.com/@example" />
+            </div>
+            <div>
+              <label class="field-label">Handle YouTube</label>
+              <input id="kontak-yt-handle" type="text" class="field-input" placeholder="@demo.food" />
+            </div>
+
+            <!-- Tokopedia -->
+            <div>
+              <label class="field-label"><i class="fas fa-store" style="color:#42B549;margin-right:6px;"></i>Link Tokopedia</label>
+              <input id="kontak-tokped" type="text" class="field-input" placeholder="https://example.com/tokopedia" />
+            </div>
+
+            <!-- Shopee -->
+            <div>
+              <label class="field-label"><i class="fas fa-store" style="color:#EE4D2D;margin-right:6px;"></i>Link Shopee</label>
+              <input id="kontak-shopee" type="text" class="field-input" placeholder="https://example.com/shopee" />
+            </div>
+
+          </div>
+
+          <div class="section-divider"></div>
+
+          <!-- Alamat -->
+          <div>
+            <label class="field-label"><i class="fas fa-location-dot" style="color:#FF6B00;margin-right:6px;"></i>Alamat Toko</label>
+            <textarea id="kontak-alamat" class="field-input" rows="2" placeholder="Jl. Contoh No. 1..."></textarea>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="field-label">Link Google Maps</label>
+            <input id="kontak-maps" type="text" class="field-input" placeholder="https://maps.google.com/?q=..." />
+            <div class="field-meta">Link Google Maps untuk tombol "Lihat Peta" di website</div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button onclick="simpanInfoKontak()" class="btn btn-primary" type="button">
+              <i class="fas fa-floppy-disk"></i> Simpan Info Kontak
+            </button>
+            <button onclick="resetInfoKontak()" class="btn btn-secondary" style="margin-left:10px;" type="button">
+              <i class="fas fa-rotate-left"></i> Reset Default
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Ganti Password Admin ── -->
+      <div class="admin-panel panel-section" id="panel-password">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-head-title"><i class="fas fa-lock" style="margin-right:8px;"></i>Keamanan — Ganti Password Admin</div>
+            <div class="panel-head-desc">Password disimpan sebagai hash di browser (PBKDF2 + salt, versi demo, bukan autentikasi server)</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="pw-form-wrap">
+            <div>
+              <label class="field-label">Password Lama</label>
+              <input id="pw-lama" type="password" class="field-input" placeholder="Masukkan password saat ini" />
+            </div>
+            <div>
+              <label class="field-label">Password Baru</label>
+              <input id="pw-baru" type="password" class="field-input" placeholder="Minimal 8 karakter" />
+            </div>
+            <div>
+              <label class="field-label">Konfirmasi Password Baru</label>
+              <input id="pw-ulang" type="password" class="field-input" placeholder="Ulangi password baru" />
+            </div>
+            <div id="pw-error" style="display:none;color:#EF4444;font-size:13px;font-weight:700;padding:8px 12px;background:#FEF2F2;border-radius:8px;"></div>
+            <div id="pw-ok" style="display:none;color:#16A34A;font-size:13px;font-weight:700;padding:8px 12px;background:#F0FDF4;border-radius:8px;">✅ Password berhasil diubah!</div>
+            <div style="display:flex;gap:10px;">
+              <button onclick="gantiPassword()" class="btn btn-primary" type="button">
+                <i class="fas fa-key"></i> Ganti Password
+              </button>
+              <button onclick="resetPasswordDefault()" class="btn btn-secondary" type="button">
+                <i class="fas fa-rotate-left"></i> Reset ke Default
+              </button>
+            </div>
+            <div class="field-meta" style="margin-top:-6px;">Password default: <strong>DemoAdmin#2026</strong></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-body -->
+  </div><!-- /admin-wrap -->
+
+  <!-- ══════════════════════════════════════════════════════
+       MODAL EDIT MENU
+  ══════════════════════════════════════════════════════════ -->
+  <div id="modal-edit" class="modal-overlay">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <div class="modal-head-title"><i class="fas fa-pen-to-square" style="margin-right:8px;"></i>Edit Menu</div>
+        <button onclick="tutupModal()" class="modal-close-btn" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="modal-id" />
+
+        <div>
+          <label class="field-label">Nama Menu</label>
+          <input id="modal-nama" type="text" class="field-input" placeholder="Nama menu" />
+        </div>
+        <div>
+          <label class="field-label">Kategori</label>
+          <select id="modal-kat" class="field-input"></select>
+        </div>
+        <div>
+          <label class="field-label">Deskripsi (opsional)</label>
+          <input id="modal-deskripsi" type="text" class="field-input" placeholder="Contoh: Nasi + Dada + Es Teh" />
+          <div class="field-meta">Deskripsi singkat di bawah nama menu</div>
+        </div>
+        <div>
+          <label class="field-label">Stok (porsi)</label>
+          <input id="modal-stok" type="number" min="0" class="field-input" placeholder="Contoh: 50" />
+          <div class="field-meta" id="modal-stok-meta">Masukkan 0 jika stok habis</div>
+        </div>
+        <div>
+          <label class="field-label">Harga (Rp)</label>
+          <input id="modal-harga" type="number" min="0" class="field-input" placeholder="Contoh: 20000" />
+          <div class="field-meta" id="modal-harga-meta">Harga dalam Rupiah (tanpa titik/koma)</div>
+        </div>
+        <div>
+          <label class="field-label">Gambar Menu</label>
+          <input id="modal-img-url" type="text" class="field-input-url" placeholder="URL gambar atau paste data base64"
+            oninput="previewGambar('modal-img-url','modal-img-preview')" />
+          <label class="file-upload-btn">
+            <i class="fas fa-upload"></i> Upload Gambar
+            <input type="file" accept="image/*" style="display:none" onchange="handleFileUpload(this,'modal-img-url','modal-img-preview')" />
+          </label>
+          <div><img id="modal-img-preview" class="img-preview" alt="Preview" /></div>
+          <div class="field-meta">Gambar ditampilkan di kartu menu pada halaman toko</div>
+        </div>
+        <div class="modal-status-wrap">
+          <div>
+            <div class="modal-status-label">Status Menu</div>
+            <div class="field-meta" id="modal-status-label" style="margin-top:2px;">Menu aktif &amp; tampil di halaman</div>
+          </div>
+          <label class="toggle-wrap toggle-wrap-green">
+            <input id="modal-status-toggle" type="checkbox" onchange="updateModalStatusLabel()" />
+            <div class="toggle-track"></div>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="tutupModal()" class="btn btn-ghost" type="button">Batal</button>
+        <button onclick="simpanPerubahan()" class="btn btn-primary" type="button">
+          <i class="fas fa-floppy-disk"></i> Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL TAMBAH MENU ══ -->
+  <div id="modal-tambah" class="modal-overlay">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <div class="modal-head-title"><i class="fas fa-plus" style="margin-right:8px;"></i>Tambah Menu Baru</div>
+        <button onclick="tutupModalTambah()" class="modal-close-btn" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label">Nama Menu <span style="color:#EF4444">*</span></label>
+          <input id="tambah-nama" type="text" class="field-input" placeholder="Contoh: Ayam Geprek Spesial" />
+        </div>
+        <div>
+          <label class="field-label">Kategori <span style="color:#EF4444">*</span></label>
+          <select id="tambah-kat" class="field-input"></select>
+        </div>
+        <div>
+          <label class="field-label">Deskripsi (opsional)</label>
+          <input id="tambah-deskripsi" type="text" class="field-input" placeholder="Contoh: Nasi + Ayam + Sambal" />
+        </div>
+        <div>
+          <label class="field-label">Harga (Rp) <span style="color:#EF4444">*</span></label>
+          <input id="tambah-harga" type="number" min="0" class="field-input" placeholder="Contoh: 25000" />
+        </div>
+        <div>
+          <label class="field-label">Stok Awal <span style="color:#EF4444">*</span></label>
+          <input id="tambah-stok" type="number" min="0" class="field-input" value="50" />
+        </div>
+        <div>
+          <label class="field-label">Gambar Menu</label>
+          <input id="tambah-img-url" type="text" class="field-input-url" placeholder="URL gambar atau paste data base64"
+            oninput="previewGambar('tambah-img-url','tambah-img-preview')" />
+          <label class="file-upload-btn">
+            <i class="fas fa-upload"></i> Upload Gambar
+            <input type="file" accept="image/*" style="display:none" onchange="handleFileUpload(this,'tambah-img-url','tambah-img-preview')" />
+          </label>
+          <div><img id="tambah-img-preview" class="img-preview" alt="Preview" /></div>
+        </div>
+        <div class="modal-status-wrap">
+          <div>
+            <div class="modal-status-label">Status Menu</div>
+            <div class="field-meta">Langsung aktif setelah disimpan</div>
+          </div>
+          <label class="toggle-wrap toggle-wrap-green">
+            <input id="tambah-status-toggle" type="checkbox" checked />
+            <div class="toggle-track"></div>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="tutupModalTambah()" class="btn btn-ghost" type="button">Batal</button>
+        <button onclick="simpanMenuBaru()" class="btn btn-primary" type="button">
+          <i class="fas fa-plus"></i> Tambah Menu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL EDIT PAKET CATERING ══ -->
+  <div id="modal-paket-edit" class="modal-overlay">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <div class="modal-head-title"><i class="fas fa-box-open" style="margin-right:8px;"></i>Edit Paket Catering</div>
+        <button onclick="tutupModalPaketEdit()" class="modal-close-btn" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="paket-edit-idx" />
+        <div>
+          <label class="field-label">Nama Paket</label>
+          <input id="paket-edit-nama" type="text" class="field-input" placeholder="Contoh: Paket Hemat" />
+        </div>
+        <div>
+          <label class="field-label">Subtitle / Tagline</label>
+          <input id="paket-edit-sub" type="text" class="field-input" placeholder="Cocok untuk arisan & gathering" />
+        </div>
+        <div>
+          <label class="field-label">Harga per Porsi (Rp)</label>
+          <input id="paket-edit-harga" type="number" min="0" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">Minimum Order (porsi)</label>
+          <input id="paket-edit-min" type="number" min="1" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">Isi Menu (satu baris = satu item)</label>
+          <textarea id="paket-edit-menu" class="field-input" style="min-height:120px;resize:vertical;"
+            placeholder="Nasi Putih&#10;Ayam Krispi (1 potong)&#10;Sambal Geprek&#10;Kerupuk"></textarea>
+          <div class="field-meta">Setiap baris adalah satu item yang muncul di list paket</div>
+        </div>
+        <div class="modal-status-wrap">
+          <div>
+            <div class="modal-status-label">Paket Unggulan / Terlaris</div>
+            <div class="field-meta">Menampilkan badge "⭐ Terlaris" dan highlight khusus</div>
+          </div>
+          <label class="toggle-wrap toggle-wrap-green">
+            <input id="paket-edit-unggulan" type="checkbox" />
+            <div class="toggle-track"></div>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="tutupModalPaketEdit()" class="btn btn-ghost" type="button">Batal</button>
+        <button onclick="simpanPaketEdit()" class="btn btn-primary" type="button">
+          <i class="fas fa-floppy-disk"></i> Simpan Paket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL EDIT HIGHLIGHT ══ -->
+  <div id="modal-highlight-edit" class="modal-overlay">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <div class="modal-head-title"><i class="fas fa-star" style="margin-right:8px;"></i>Edit Menu Highlight</div>
+        <button onclick="tutupModalHighlightEdit()" class="modal-close-btn" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="hl-edit-idx" />
+        <div style="display:grid;grid-template-columns:80px 1fr;gap:12px;">
+          <div>
+            <label class="field-label">Ikon (emoji)</label>
+            <input id="hl-edit-icon" type="text" class="field-input" placeholder="🍗" style="font-size:22px;text-align:center;" />
+          </div>
+          <div>
+            <label class="field-label">Badge Label</label>
+            <input id="hl-edit-badge" type="text" class="field-input" placeholder="⭐ Terlaris" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Nama Menu</label>
+          <input id="hl-edit-nama" type="text" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">Deskripsi</label>
+          <input id="hl-edit-deskripsi" type="text" class="field-input" placeholder="Deskripsi singkat menu ini" />
+        </div>
+        <div>
+          <label class="field-label">Harga (Rp)</label>
+          <input id="hl-edit-harga" type="number" min="0" class="field-input" />
+        </div>
+        <div class="modal-status-wrap">
+          <div>
+            <div class="modal-status-label">Tampilkan sebagai Featured (besar)</div>
+            <div class="field-meta">Kartu ini akan lebih besar dari yang lain</div>
+          </div>
+          <label class="toggle-wrap toggle-wrap-green">
+            <input id="hl-edit-featured" type="checkbox" />
+            <div class="toggle-track"></div>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="tutupModalHighlightEdit()" class="btn btn-ghost" type="button">Batal</button>
+        <button onclick="simpanHighlightEdit()" class="btn btn-primary" type="button">
+          <i class="fas fa-floppy-disk"></i> Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"><span id="toast-text"></span></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/operasional.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

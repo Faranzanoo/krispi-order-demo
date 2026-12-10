@@ -1,0 +1,10 @@
+Copyright (c) 2026 Titan Faranzano. All rights reserved.
+
+Kode, desain, dan dokumentasi pada repositori ini dipublikasikan untuk keperluan
+portofolio dan pembelajaran. Tanpa izin tertulis dari pemilik hak cipta, dilarang
+menyalin, memodifikasi, mendistribusikan, atau menggunakannya secara komersial.
+
+Komponen pihak ketiga tetap memakai lisensinya masing-masing:
+- Font Awesome Free (CC BY 4.0 / SIL OFL 1.1 / MIT) - assets/vendor/fontawesome/LICENSE.txt
+- Nunito dan Fredoka (SIL OFL 1.1) - assets/fonts/LICENSE-*.txt
+- Tailwind CSS (MIT) - hanya dipakai saat build, hasilnya di assets/css/tailwind.css

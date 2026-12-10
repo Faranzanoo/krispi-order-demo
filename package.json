@@ -1,0 +1,13 @@
+{
+  "name": "krispi-order-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo web pemesanan makanan (HTML/CSS/JS statis). Hanya alat build Tailwind; tidak ada dependency runtime.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.input.css -o assets/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "license": "UNLICENSED"
+}

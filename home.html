@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krispi Demo - Juaranya Kulit Ayam Crispy</title>
+  <link rel="icon" href="assets/img/logo.png" type="image/png" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+<body class="home-page">
+
+  <!-- Banner Pengumuman (diisi otomatis dari data.js) -->
+  <div id="banner-pengumuman" style="display:none;"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="home.html" class="navbar-brand">
+        <img src="assets/img/logo.png" alt="Logo Krispi Demo" class="navbar-logo" />
+        <span class="navbar-brand-name">Krispi Demo</span>
+      </a>
+      <div class="navbar-links">
+        <a href="home.html" class="nav-link aktif">Home</a>
+        <a href="index.html" class="nav-link">Menu</a>
+        <a href="catering.html" class="nav-link">Catering</a>
+      </div>
+      <a href="index.html" class="navbar-cta">
+        <i class="fas fa-utensils"></i> Pesan Sekarang
+      </a>
+      <button class="navbar-burger" id="burger-btn" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="home.html" class="mobile-nav-link aktif">Home</a>
+      <a href="index.html" class="mobile-nav-link">Menu</a>
+      <a href="catering.html" class="mobile-nav-link">Catering</a>
+      <a href="index.html" class="mobile-nav-link cta">🍗 Pesan Sekarang</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-fire"></i> #1 Ayam Krispi Kota Contoh
+        </div>
+        <h1 class="hero-title">
+          Juaranya<br />
+          <span class="hero-title-highlight">Kulit Ayam</span><br />
+          Crispy 🍗
+        </h1>
+        <p class="hero-desc">
+          Renyah di luar, juicy di dalam. Dibuat segar setiap hari dengan bumbu rahasia yang bikin nagih terus. Tersedia dine-in, takeaway, dan catering.
+        </p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn-hero-primary">
+            <i class="fas fa-utensils"></i> Pesan Sekarang
+          </a>
+          <a href="catering.html" class="btn-hero-secondary">
+            <i class="fas fa-users"></i> Info Catering
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">500+</span>
+            <span class="hero-stat-label">Pelanggan Puas</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">4.9★</span>
+            <span class="hero-stat-label">Rating Toko</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">5+</span>
+            <span class="hero-stat-label">Varian Rasa</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <img src="assets/img/logo.png" alt="Krispi Demo" class="hero-img" />
+          <div class="hero-float hero-float-1">🍗 Crispy!</div>
+          <div class="hero-float hero-float-2">⭐ Terlaris</div>
+          <div class="hero-float hero-float-3">🔥 Baru!</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#FFF8F2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="section keunggulan-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge">Kenapa Krispi Demo?</div>
+        <h2 class="section-title">Yang Bikin Kami Beda</h2>
+        <p class="section-desc">Bukan sekadar ayam krispi biasa. Ini pengalaman rasa yang beda dari yang lain.</p>
+      </div>
+      <div class="keunggulan-grid">
+        <div class="keunggulan-card">
+          <div class="keunggulan-icon" style="background: linear-gradient(135deg,#FFF0E0,#FFD8A8)">
+            <i class="fas fa-fire" style="color:#FF6B00"></i>
+          </div>
+          <h3>Extra Crispy</h3>
+          <p>Teknik goreng khusus yang menghasilkan tekstur super renyah tahan lama, bahkan saat dibawa pulang.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="keunggulan-icon" style="background: linear-gradient(135deg,#FFF0E0,#FFD8A8)">
+            <i class="fas fa-leaf" style="color:#22C55E"></i>
+          </div>
+          <h3>Bahan Segar</h3>
+          <p>Ayam dipilih segar setiap hari, tanpa bahan pengawet. Rasa alami yang terasa beda dari hari pertama.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="keunggulan-icon" style="background: linear-gradient(135deg,#FFF0E0,#FFD8A8)">
+            <i class="fas fa-pepper-hot" style="color:#EF4444"></i>
+          </div>
+          <h3>Bumbu Rahasia</h3>
+          <p>Racikan bumbu khas Krispi Demo yang udah teruji dan disukai ribuan pelanggan sejak hari pertama buka.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="keunggulan-icon" style="background: linear-gradient(135deg,#FFF0E0,#FFD8A8)">
+            <i class="fas fa-tag" style="color:#8B5CF6"></i>
+          </div>
+          <h3>Harga Bersahabat</h3>
+          <p>Mulai dari Rp 8.000 aja sudah bisa nikmatin ayam krispi berkualitas. Paket hemat mulai Rp 16.000.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="keunggulan-icon" style="background: linear-gradient(135deg,#FFF0E0,#FFD8A8)">
+            <i class="fab fa-whatsapp" style="color:#25D366"></i>
+          </div>
+          <h3>Order Mudah</h3>
+          <p>Pesan langsung lewat WhatsApp, tidak perlu install aplikasi apapun. Cepat, mudah, dan praktis.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="keunggulan-icon" style="background: linear-gradient(135deg,#FFF0E0,#FFD8A8)">
+            <i class="fas fa-users" style="color:#3B82F6"></i>
+          </div>
+          <h3>Bisa Catering</h3>
+          <p>Cocok untuk acara kantor, arisan, ulang tahun, hingga pernikahan. Hubungi kami untuk penawaran spesial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU HIGHLIGHTS (otomatis dari data.js via home.js) -->
+  <section class="section menu-highlight-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge">Menu Favorit</div>
+        <h2 class="section-title">Yang Paling Sering Dipesan</h2>
+        <p class="section-desc">Dari snack santai sampai makan berat, semua ada dan semua enak.</p>
+      </div>
+      <div class="menu-highlight-grid" id="menu-highlight-grid">
+        <!-- Diisi otomatis dari home.js + data.js -->
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <a href="index.html" class="btn-lihat-semua">
+          Lihat Semua Menu <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG KAMI -->
+  <section class="section about-section">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-img-wrap">
+            <img src="assets/img/logo.png" alt="Krispi Demo" class="about-img" />
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-icon">🏆</div>
+            <div>
+              <div class="about-stat-num">2020</div>
+              <div class="about-stat-label">Berdiri sejak</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="section-badge">Tentang Kami</div>
+          <h2 class="section-title" style="text-align:left">Cerita di Balik<br/>Krispi Demo</h2>
+          <p class="about-text">
+            Krispi Demo lahir dari kecintaan mendalam terhadap ayam krispi yang benar-benar renyah. Berawal dari dapur rumahan di Kota Contoh, kami terus berkembang berkat dukungan pelanggan setia yang tidak bisa berhenti memesan.
+          </p>
+          <p class="about-text">
+            Nama "Krispi Demo" sendiri terinspirasi dari suara kriuk yang terdengar saat menggigit kulit ayam crispy kami - bunyi yang menjadi kebanggaan dan janji kami kepada setiap pelanggan.
+          </p>
+          <div class="about-highlights">
+            <div class="about-highlight-item"><i class="fas fa-check-circle"></i><span>Halal &amp; terjamin kualitasnya</span></div>
+            <div class="about-highlight-item"><i class="fas fa-check-circle"></i><span>Diproses higienis setiap hari</span></div>
+            <div class="about-highlight-item"><i class="fas fa-check-circle"></i><span>Tanpa MSG berlebihan</span></div>
+            <div class="about-highlight-item"><i class="fas fa-check-circle"></i><span>Tersedia untuk catering acara</span></div>
+          </div>
+          <div class="about-actions">
+            <a href="index.html" class="btn-hero-primary"><i class="fas fa-utensils"></i> Coba Sekarang</a>
+            <a href="#" class="btn-hero-secondary" data-wa-link="Halo%20Krispi Demo%20Food!%20Saya%20ingin%20menghubungi%20kalian.">
+              <i class="fab fa-whatsapp"></i> Hubungi Kami
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETPLACE BANNER -->
+  <section class="section marketplace-section">
+    <div class="section-inner">
+      <div class="marketplace-banner">
+        <div class="marketplace-content">
+          <div class="marketplace-icon">🛒</div>
+          <div>
+            <h3>Snack Krispi Demo Kini Ada di Marketplace!</h3>
+            <p>Kulit ayam crispy Krispi Demo bisa dipesan online dan dikirim ke seluruh Indonesia. Cocok buat oleh-oleh atau cemilan sehari-hari.</p>
+          </div>
+        </div>
+        <div class="marketplace-btns">
+          <a href="#" data-tokped-link target="_blank" class="mkt-btn tokped">
+            <i class="fas fa-store"></i> Tokopedia
+          </a>
+          <a href="#" data-shopee-link target="_blank" class="mkt-btn shopee">
+            <i class="fas fa-shopping-bag"></i> Shopee
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="cta-shapes">
+      <div class="cta-shape cta-shape-1"></div>
+      <div class="cta-shape cta-shape-2"></div>
+    </div>
+    <div class="section-inner" style="position:relative;z-index:1">
+      <div class="cta-content">
+        <div class="cta-emoji">🍗</div>
+        <h2 class="cta-title">Laper? Langsung Order!</h2>
+        <p class="cta-desc">Siap digoreng segar buat kamu. Pesan sekarang dan rasakan sensasi kriuknya.</p>
+        <div class="cta-actions">
+          <a href="index.html" class="btn-cta-primary">
+            <i class="fas fa-utensils"></i> Lihat Menu &amp; Order
+          </a>
+          <a href="#" class="btn-cta-wa" data-wa-link>
+            <i class="fab fa-whatsapp"></i> Chat WhatsApp
+          </a>
+        </div>
+        <div class="cta-jam">
+          <i class="fas fa-clock"></i>
+          Buka setiap hari · <span data-jam-ops>Senin–Minggu 07.00–19.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="assets/img/logo.png" alt="Logo Krispi Demo" class="footer-logo" />
+        </div>
+        <div class="footer-brand-name">Krispi Demo</div>
+        <div class="footer-tagline">Juaranya Kulit Ayam Crispy 🐔🍗</div>
+        <p class="footer-desc">
+          Menyajikan ayam krispi dan snack crispy terbaik dengan cita rasa yang bikin nagih.
+          Tersedia untuk dine-in, takeaway, dan catering.
+        </p>
+        <div class="footer-socials">
+          <a href="#" data-ig-link target="_blank" class="footer-social-btn" title="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" data-yt-link target="_blank" class="footer-social-btn" title="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="#" data-wa-link target="_blank" class="footer-social-btn" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-clock mr-2"></i> Jam Operasional</div>
+        <ul class="footer-hours" data-footer-hours>
+          <li><span>Senin – Minggu</span><span>07.00 – 19.00</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-map-marker-alt mr-2"></i> Lokasi &amp; Kontak</div>
+        <a href="#" data-alamat-maps target="_blank" class="footer-address">
+          <i class="fas fa-location-dot"></i>
+          <span data-alamat-teks>Jl. Contoh No. 1, Kecamatan Contoh, Kota Contoh, 00000</span>
+        </a>
+        <a href="#" data-wa-link target="_blank" class="footer-contact-link">
+          <i class="fab fa-whatsapp"></i> <span data-wa-teks>0800-0000-0000</span>
+        </a>
+        <a href="#" data-ig-link target="_blank" class="footer-contact-link">
+          <i class="fab fa-instagram"></i> <span data-ig-handle>@demo.food</span>
+        </a>
+        <a href="#" data-yt-link target="_blank" class="footer-contact-link">
+          <i class="fab fa-youtube"></i> <span data-yt-handle>@demo.food</span>
+        </a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-bag-shopping mr-2"></i> Beli Snack Online</div>
+        <p class="footer-shop-desc">Snack kulit ayam crispy Krispi Demo kini tersedia di marketplace favorit kamu!</p>
+        <a href="#" data-tokped-link target="_blank" class="footer-shop-btn tokped">
+          <span>Tokopedia</span><i class="fas fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="#" data-shopee-link target="_blank" class="footer-shop-btn shopee">
+          <span>Shopee</span><i class="fas fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Krispi Demo. All rights reserved.</span>
+      <span>Made with <i class="fas fa-heart" style="color:#FF6B00"></i> in Kota Contoh</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/operasional.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

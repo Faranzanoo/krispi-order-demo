@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catering Krispi Demo - Solusi Makan untuk Semua Acara</title>
+  <link rel="icon" href="assets/img/logo.png" type="image/png" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/catering.css" />
+</head>
+<body class="home-page">
+
+  <!-- Banner Pengumuman -->
+  <div id="banner-pengumuman" style="display:none;"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="home.html" class="navbar-brand">
+        <img src="assets/img/logo.png" alt="Logo Krispi Demo" class="navbar-logo" />
+        <span class="navbar-brand-name">Krispi Demo</span>
+      </a>
+      <div class="navbar-links">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">Menu</a>
+        <a href="catering.html" class="nav-link aktif">Catering</a>
+      </div>
+      <a href="index.html" class="navbar-cta">
+        <i class="fas fa-utensils"></i> Pesan Sekarang
+      </a>
+      <button class="navbar-burger" id="burger-btn" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="home.html" class="mobile-nav-link">Home</a>
+      <a href="index.html" class="mobile-nav-link">Menu</a>
+      <a href="catering.html" class="mobile-nav-link aktif">Catering</a>
+      <a href="index.html" class="mobile-nav-link cta">🍗 Pesan Sekarang</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="catering-hero">
+    <div class="catering-hero-inner">
+      <div class="catering-hero-badge">
+        <i class="fas fa-users"></i> Layanan Catering Krispi Demo
+      </div>
+      <h1 class="catering-hero-title">
+        Acara Makin Spesial<br/>dengan <span>Ayam Krispi</span> Kami 🍗
+      </h1>
+      <p class="catering-hero-desc">
+        Dari arisan keluarga sampai acara kantor ratusan orang, kami siap melayani.<br/>
+        Pesan minimal H-3, kami antar ke lokasi kamu di area Kota Contoh &amp; sekitarnya.
+      </p>
+      <div class="catering-hero-actions">
+        <a href="#" data-wa-link="Halo%20Krispi Demo%20Food!%20Saya%20ingin%20tanya%20tentang%20layanan%20catering." target="_blank" class="btn-catering-wa">
+          <i class="fab fa-whatsapp"></i> Konsultasi Catering
+        </a>
+        <a href="#paket-catering" class="btn-catering-outline">
+          <i class="fas fa-box-open"></i> Lihat Paket
+        </a>
+      </div>
+    </div>
+    <div class="catering-hero-wave">
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FFF8F2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="section" style="background:#FFF8F2; padding-top:60px;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge">Kenapa Pilih Kami?</div>
+        <h2 class="section-title">Catering yang Bisa Diandalkan</h2>
+        <p class="section-desc">Bukan cuma enak, tapi juga tepat waktu, higienis, dan harga bersahabat.</p>
+      </div>
+      <div class="cat-keunggulan-grid">
+        <div class="cat-keunggulan-card anim-fade">
+          <div class="cat-keunggulan-icon" style="background:linear-gradient(135deg,#FFF0E0,#FFD8A8)"><i class="fas fa-fire" style="color:#FF6B00"></i></div>
+          <h3>Fresh &amp; Crispy</h3>
+          <p>Digoreng fresh di hari H agar tetap renyah saat disajikan ke tamu undangan kamu.</p>
+        </div>
+        <div class="cat-keunggulan-card anim-fade">
+          <div class="cat-keunggulan-icon" style="background:linear-gradient(135deg,#DCFCE7,#BBF7D0)"><i class="fas fa-leaf" style="color:#22C55E"></i></div>
+          <h3>Halal &amp; Higienis</h3>
+          <p>Semua bahan dipilih segar dan diproses secara higienis. Aman untuk seluruh keluarga.</p>
+        </div>
+        <div class="cat-keunggulan-card anim-fade">
+          <div class="cat-keunggulan-icon" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE)"><i class="fas fa-truck" style="color:#3B82F6"></i></div>
+          <h3>Antar ke Lokasi</h3>
+          <p>Kami antar langsung ke venue acara kamu di area Kota Contoh, Kota, Kabupaten &amp; Jakarta.</p>
+        </div>
+        <div class="cat-keunggulan-card anim-fade">
+          <div class="cat-keunggulan-icon" style="background:linear-gradient(135deg,#FEF9C3,#FEF08A)"><i class="fas fa-tag" style="color:#D97706"></i></div>
+          <h3>Harga Transparan</h3>
+          <p>Harga sudah termasuk biaya packing per porsi. Tidak ada biaya tersembunyi.</p>
+        </div>
+        <div class="cat-keunggulan-card anim-fade">
+          <div class="cat-keunggulan-icon" style="background:linear-gradient(135deg,#FAE8FF,#F5D0FE)"><i class="fas fa-sliders" style="color:#9333EA"></i></div>
+          <h3>Menu Fleksibel</h3>
+          <p>Bisa custom menu sesuai kebutuhan dan budget. Konsultasikan dulu via WhatsApp.</p>
+        </div>
+        <div class="cat-keunggulan-card anim-fade">
+          <div class="cat-keunggulan-icon" style="background:linear-gradient(135deg,#FFE4E6,#FECDD3)"><i class="fas fa-headset" style="color:#EF4444"></i></div>
+          <h3>Responsif &amp; Ramah</h3>
+          <p>Tim kami siap membantu konsultasi dan memastikan acara kamu berjalan lancar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA LAYANAN (otomatis dari data.js) -->
+  <section class="section" style="background:#fff;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge">Jangkauan Kami</div>
+        <h2 class="section-title">Area Layanan Catering</h2>
+        <p class="section-desc">Kami melayani pengiriman ke beberapa area sekitar Kota Contoh dan Jakarta.</p>
+      </div>
+      <div class="area-grid" id="area-catering-grid">
+        <!-- Diisi otomatis dari catering.js + data.js -->
+      </div>
+      <div class="area-note anim-fade">
+        <i class="fas fa-circle-info"></i>
+        <span>Area di luar daftar di atas tetap bisa dilayani tergantung jarak &amp; kapasitas. Hubungi kami dulu untuk konfirmasi.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAKET CATERING (otomatis dari data.js) -->
+  <section class="section" style="background:#FFF8F2;" id="paket-catering">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge">Pilihan Paket</div>
+        <h2 class="section-title">Paket Catering Krispi Demo</h2>
+        <p class="section-desc">Pilih paket sesuai kebutuhanmu. Semua paket bisa dikustom - hubungi kami dulu!</p>
+      </div>
+      <div class="paket-grid" id="paket-catering-grid">
+        <!-- Diisi otomatis dari catering.js + data.js -->
+      </div>
+      <div class="paket-custom-note anim-fade">
+        <p>Tidak cocok dengan paket di atas? <span>Paket bisa dikustom sepenuhnya!</span> Ceritakan kebutuhan dan budget kamu ke kami.</p>
+        <a href="#" data-wa-link="Halo%20Krispi Demo!%20Saya%20ingin%20diskusi%20paket%20catering%20custom."
+           target="_blank" class="btn-pesan-paket wa" style="width:auto;display:inline-flex;padding:12px 24px;">
+          <i class="fab fa-whatsapp"></i> Diskusi Paket Custom
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU TERSEDIA (otomatis dari MENU_DATA) -->
+  <section class="section" style="background:#fff;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge">Pilihan Menu</div>
+        <h2 class="section-title">Menu Tersedia untuk Catering</h2>
+        <p class="section-desc">Semua menu di bawah bisa dimasukkan ke paket catering kamu.</p>
+      </div>
+      <div class="menu-cat-grid" id="menu-catering-grid">
+        <!-- Diisi otomatis dari catering.js + data.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUR PEMESANAN -->
+  <section class="section" style="background:#FFF8F2;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge">Cara Pesan</div>
+        <h2 class="section-title">Alur Pemesanan Catering</h2>
+        <p class="section-desc">Mudah banget, cukup 4 langkah dan pesanan kamu siap!</p>
+      </div>
+      <div class="alur-steps">
+        <div class="alur-step anim-fade">
+          <div class="alur-num">1</div>
+          <div class="alur-content">
+            <h3>Hubungi Kami via WhatsApp</h3>
+            <p>Ceritakan detail acara: tanggal, lokasi, jumlah porsi, dan paket yang diinginkan. Tim kami akan langsung merespons.</p>
+            <span class="alur-tag"><i class="fab fa-whatsapp"></i> <span data-wa-teks>0800-0000-0000</span></span>
+          </div>
+        </div>
+        <div class="alur-step anim-fade">
+          <div class="alur-num">2</div>
+          <div class="alur-content">
+            <h3>Diskusi &amp; Konfirmasi Pesanan</h3>
+            <p>Kami akan bantu pilihkan paket terbaik sesuai budget dan kebutuhan. Setelah sepakat, kami kirimkan invoice pesanan.</p>
+            <span class="alur-tag"><i class="fas fa-clock"></i> Min. H-3 sebelum acara</span>
+          </div>
+        </div>
+        <div class="alur-step anim-fade">
+          <div class="alur-num">3</div>
+          <div class="alur-content">
+            <h3>Bayar DP &amp; Konfirmasi</h3>
+            <p>Pesanan dikonfirmasi setelah pembayaran DP (min. 50%). Kami terima transfer bank dan dompet digital.</p>
+            <span class="alur-tag"><i class="fas fa-shield-check"></i> Pesanan aman terkonfirmasi</span>
+          </div>
+        </div>
+        <div class="alur-step anim-fade">
+          <div class="alur-num">4</div>
+          <div class="alur-content">
+            <h3>Terima Pesanan di Hari H</h3>
+            <p>Pesanan diantar tepat waktu ke lokasi acara. Fresh, crispy, dan siap dinikmati seluruh tamu undangan!</p>
+            <span class="alur-tag"><i class="fas fa-star"></i> Selamat menikmati!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background:#fff;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-badge">FAQ</div>
+        <h2 class="section-title">Pertanyaan yang Sering Ditanya</h2>
+        <p class="section-desc">Kalau pertanyaanmu belum ada di sini, langsung tanya kami via WhatsApp ya!</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question"><span>Berapa minimal pemesanan catering?</span><i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Minimal pemesanan tergantung paket yang dipilih. Paket Hemat minimal 30 porsi, Paket Standard minimal 50 porsi, dan Paket Premium minimal 100 porsi.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question"><span>Berapa hari sebelumnya harus pesan?</span><i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Minimal pemesanan adalah H-3 untuk Paket Hemat dan Standard. Untuk Paket Premium, kami sarankan minimal H-5. Semakin cepat memesan, semakin baik.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question"><span>Apakah ada biaya pengiriman (ongkir)?</span><i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Harga paket di atas belum termasuk ongkos kirim. Biaya pengiriman dihitung berdasarkan jarak dari dapur kami di Kota Contoh ke lokasi acara kamu.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question"><span>Bisakah menu diganti atau dikostumisasi?</span><i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Tentu bisa! Menu catering bisa dikostumisasi sesuai kebutuhan. Diskusikan kebutuhanmu langsung via WhatsApp.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question"><span>Apakah tersedia untuk hari libur atau weekend?</span><i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Kami melayani catering di hari apa saja termasuk hari libur dan weekend, selama pesanan masuk minimal H-3.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question"><span>Metode pembayaran apa yang diterima?</span><i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Kami menerima transfer bank (BCA, Mandiri, BNI, BRI), GoPay, OVO, dan DANA. DP minimal 50% untuk konfirmasi pesanan.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA AKHIR -->
+  <section class="cta-catering">
+    <div class="cta-catering-inner">
+      <div style="font-size:48px;margin-bottom:16px;">🍗</div>
+      <h2 class="cta-catering-title">Siap Bikin Acara<br/><span>Makin Berkesan?</span></h2>
+      <p class="cta-catering-desc">
+        Hubungi kami sekarang dan dapatkan penawaran terbaik untuk catering acara kamu.<br/>
+        Kami siap membantu dari perencanaan hingga hari H.
+      </p>
+      <div class="cta-catering-btns">
+        <a href="#" data-wa-link="Halo%20Krispi Demo%20Food!%20Saya%20ingin%20konsultasi%20catering%20untuk%20acara%20saya." target="_blank" class="btn-catering-wa">
+          <i class="fab fa-whatsapp"></i> Hubungi Kami Sekarang
+        </a>
+        <a href="index.html" class="btn-catering-outline">
+          <i class="fas fa-utensils"></i> Lihat Menu Lengkap
+        </a>
+      </div>
+      <div class="cta-catering-note">
+        <i class="fas fa-clock"></i> Buka <span data-jam-ops>Senin–Minggu, 07.00–19.00</span> · Respon cepat via WhatsApp
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="assets/img/logo.png" alt="Logo Krispi Demo" class="footer-logo" />
+        </div>
+        <div class="footer-brand-name">Krispi Demo</div>
+        <div class="footer-tagline">Juaranya Kulit Ayam Crispy 🐔🍗</div>
+        <p class="footer-desc">
+          Menyajikan ayam krispi dan snack crispy terbaik dengan cita rasa yang bikin nagih.
+          Tersedia untuk dine-in, takeaway, dan catering.
+        </p>
+        <div class="footer-socials">
+          <a href="#" data-ig-link target="_blank" class="footer-social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" data-yt-link target="_blank" class="footer-social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" data-wa-link target="_blank" class="footer-social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-clock mr-2"></i> Jam Operasional</div>
+        <ul class="footer-hours" data-footer-hours>
+          <li><span>Senin – Minggu</span><span>07.00 – 19.00</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-map-marker-alt mr-2"></i> Lokasi &amp; Kontak</div>
+        <a href="#" data-alamat-maps target="_blank" class="footer-address">
+          <i class="fas fa-location-dot"></i>
+          <span data-alamat-teks>Jl. Contoh No. 1, Kecamatan Contoh, Kota Contoh, 00000</span>
+        </a>
+        <a href="#" data-wa-link target="_blank" class="footer-contact-link">
+          <i class="fab fa-whatsapp"></i> <span data-wa-teks>0800-0000-0000</span>
+        </a>
+        <a href="#" data-ig-link target="_blank" class="footer-contact-link">
+          <i class="fab fa-instagram"></i> <span data-ig-handle>@demo.food</span>
+        </a>
+        <a href="#" data-yt-link target="_blank" class="footer-contact-link">
+          <i class="fab fa-youtube"></i> <span data-yt-handle>@demo.food</span>
+        </a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-bag-shopping mr-2"></i> Beli Snack Online</div>
+        <p class="footer-shop-desc">Snack kulit ayam crispy Krispi Demo kini tersedia di marketplace favorit kamu!</p>
+        <a href="#" data-tokped-link target="_blank" class="footer-shop-btn tokped">
+          <span>Tokopedia</span><i class="fas fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="#" data-shopee-link target="_blank" class="footer-shop-btn shopee">
+          <span>Shopee</span><i class="fas fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Krispi Demo. All rights reserved.</span>
+      <span>Made with <i class="fas fa-heart" style="color:#FF6B00"></i> in Kota Contoh</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/operasional.js"></script>
+  <script src="assets/js/catering.js"></script>
+</body>
+</html>

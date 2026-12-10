@@ -1,0 +1,13 @@
+.env
+.env.*
+config/config.php
+.clasp.json
+node_modules/
+/vendor/
+uploads/
+*.zip
+*.log
+*.xlsx
+*.sql
+.DS_Store
+Thumbs.db

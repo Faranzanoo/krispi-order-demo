@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krispi Demo - Order Online</title>
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+<body>
+
+  <!-- Banner Pengumuman -->
+  <div id="banner-pengumuman" style="display:none;"></div>
+
+  <!-- ── Banner Tutup ───────────────────────────────────── -->
+  <div id="banner-tutup" class="banner-tutup">
+    <i class="fas fa-door-closed mr-2"></i>
+    <span id="banner-tutup-text"></span>
+  </div>
+
+  <!-- ── Navbar (1 navbar, sama style dengan home) ──────── -->
+  <nav class="navbar" id="navbar" style="position:sticky;top:0;z-index:50;">
+    <div class="navbar-inner">
+      <a href="home.html" class="navbar-brand">
+        <img src="assets/img/logo.png" alt="Logo Krispi Demo" class="navbar-logo" />
+        <span class="navbar-brand-name">Krispi Demo</span>
+      </a>
+      <div class="navbar-links">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link aktif">Menu</a>
+        <a href="catering.html" class="nav-link">Catering</a>
+      </div>
+      <!-- Status toko (dipindah ke sini) -->
+      <div class="navbar-status">
+        <div id="status-dot" class="status-dot-nav"></div>
+        <span id="status-label" class="status-label-nav">Buka Sekarang</span>
+      </div>
+      <!-- CTA -->
+      <a href="#katalog-container" class="navbar-cta">
+        <i class="fas fa-utensils"></i> Pesan Sekarang
+      </a>
+      <!-- Mobile hamburger -->
+      <button class="navbar-burger" id="burger-btn" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="home.html" class="mobile-nav-link">Home</a>
+      <a href="index.html" class="mobile-nav-link aktif">Menu</a>
+      <a href="catering.html" class="mobile-nav-link">Catering</a>
+      <a href="#katalog-container" class="mobile-nav-link cta">🍗 Pesan Sekarang</a>
+    </div>
+  </nav>
+
+  <!-- ── Filter Bar ─────────────────────────────────────── -->
+  <div class="filter-bar">
+    <div class="inner">
+      <!-- Search -->
+      <div class="search-wrap">
+        <i class="fas fa-search icon-search"></i>
+        <input id="search-input" type="text" placeholder="Cari menu..."
+          class="search-input" oninput="filterMenu()" />
+        <button id="btn-clear-search" class="btn-clear" onclick="clearSearch()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <!-- Filter Kategori -->
+      <div class="filter-scroll">
+        <button class="btn-filter aktif" data-kat="Semua" onclick="filterKategori('Semua')">
+          <i class="fas fa-border-all mr-1"></i> Semua
+        </button>
+        <div id="filter-kategori-buttons" style="display:contents"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main Layout ────────────────────────────────────── -->
+  <div class="main-layout">
+
+    <!-- Katalog -->
+    <main>
+      <div id="katalog-container"></div>
+      <div id="empty-search" class="empty-search">
+        <i class="fas fa-search"></i>
+        <p>Menu tidak ditemukan</p>
+        <span>Coba kata kunci lain</span>
+      </div>
+    </main>
+
+    <!-- Keranjang -->
+    <aside style="align-self: start; position: sticky; top: calc(var(--navbar-h) + var(--filter-h) + 28px);">
+      <div class="cart-sidebar">
+        <div class="cart-header">
+          <i class="fas fa-shopping-cart" style="color:#fff;font-size:18px"></i>
+          <h2>Keranjang</h2>
+          <span class="cart-badge" id="cart-count">0 item</span>
+          <button class="btn-hapus-semua" id="btn-hapus-semua" onclick="hapusSemuaKeranjang()" title="Hapus Semua" style="display:none">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+        <div class="cart-body">
+          <ul id="list-keranjang" class="cart-list">
+            <li class="cart-empty">
+              <i class="fas fa-shopping-basket"></i>
+              <p>Belum ada pesanan</p>
+            </li>
+          </ul>
+          <div class="cart-total">
+            <span class="cart-total-label">Total Pesanan</span>
+            <span class="cart-total-nominal">Rp <span id="total-harga">0</span></span>
+          </div>
+          <button class="btn-wa" onclick="bukaModalKonfirmasi()">
+            <i class="fab fa-whatsapp" style="font-size:20px"></i>
+            Pesan via WhatsApp
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       MODAL KONFIRMASI
+  ══════════════════════════════════════════════════════════ -->
+  <div id="modal-konfirmasi" class="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <h3><i class="fas fa-receipt mr-2"></i> Konfirmasi Pesanan</h3>
+        <button class="btn-modal-close" onclick="tutupModalKonfirmasi()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Tipe Order -->
+        <p style="font-size:13px;font-weight:800;color:#7A3B00;margin-bottom:10px;">Tipe Pesanan</p>
+        <div class="tipe-order-grid">
+          <div class="tipe-card aktif" onclick="pilihTipe('Takeaway', this)">
+            <input type="radio" name="tipe-order" value="Takeaway" checked style="display:none" />
+            <i class="fas fa-shopping-bag"></i>
+            <p>Takeaway</p>
+            <span>Bawa pulang</span>
+          </div>
+          <div class="tipe-card" onclick="pilihTipe('Pesan Online', this)">
+            <input type="radio" name="tipe-order" value="Pesan Online" style="display:none" />
+            <i class="fas fa-motorcycle"></i>
+            <p>Pesan Online</p>
+            <span>Diantar ke lokasi</span>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-group">
+          <label class="form-label">Nama Pemesan <span style="color:#EF4444">*</span></label>
+          <input id="nama" type="text" placeholder="Nama kamu" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="label-alamat">Nomor Antrian / Nama <span style="color:#EF4444">*</span></label>
+          <input id="alamat" type="text" placeholder="Misal: Antrian 3 / Budi" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Catatan (opsional)</label>
+          <textarea id="catatan" rows="2" placeholder="Misal: tidak pakai sambal, dll" class="form-input"></textarea>
+        </div>
+
+        <!-- Ringkasan -->
+        <div class="ringkasan-box">
+          <div class="ringkasan-title">📋 Ringkasan Pesanan</div>
+          <div id="ringkasan-items"></div>
+          <div class="ringkasan-total">
+            <span>Total</span>
+            <span>Rp <span id="ringkasan-total">0</span></span>
+          </div>
+        </div>
+
+        <button class="btn-wa" onclick="kirimKeWhatsApp()">
+          <i class="fab fa-whatsapp" style="font-size:20px"></i>
+          Kirim ke WhatsApp
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="assets/img/logo.png" alt="Logo Krispi Demo" class="footer-logo" />
+        </div>
+        <div class="footer-brand-name">Krispi Demo</div>
+        <div class="footer-tagline">Juaranya Kulit Ayam Crispy 🐔🍗</div>
+        <p class="footer-desc">
+          Menyajikan ayam krispi dan snack crispy terbaik dengan cita rasa yang bikin nagih.
+          Tersedia untuk dine-in, takeaway, dan catering.
+        </p>
+        <div class="footer-socials">
+          <a href="#" data-ig-link target="_blank" class="footer-social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" data-yt-link target="_blank" class="footer-social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" data-wa-link target="_blank" class="footer-social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Jam Operasional -->
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-clock mr-2"></i>Jam Operasional</div>
+        <ul class="footer-hours">
+          <li><span>Senin – Minggu</span><span>07.00 – 19.00</span></li>
+        </ul>
+        <div class="footer-status-wrap">
+          <div id="footer-status-dot" class="footer-status-dot"></div>
+          <span id="footer-status-label" class="footer-status-label">Memuat...</span>
+        </div>
+      </div>
+
+      <!-- Lokasi & Kontak -->
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-map-marker-alt mr-2"></i>Lokasi & Kontak</div>
+        <a href="https://maps.google.com/?q=Jl.+Contoh+No.+1"
+          target="_blank" class="footer-address">
+          <i class="fas fa-location-dot"></i>
+          Jl. Contoh No. 1, Kecamatan Contoh, Kota Contoh, 00000
+        </a>
+        <a href="https://wa.me/6280000000000" target="_blank" class="footer-contact-link">
+          <i class="fab fa-whatsapp"></i> 0800-0000-0000
+        </a>
+        <a href="https://www.instagram.com/example/" target="_blank" class="footer-contact-link">
+          <i class="fab fa-instagram"></i> @demo.food
+        </a>
+        <a href="https://www.youtube.com/@example" target="_blank" class="footer-contact-link">
+          <i class="fab fa-youtube"></i> @demo.food
+        </a>
+      </div>
+
+      <!-- Beli Online -->
+      <div class="footer-col">
+        <div class="footer-col-title"><i class="fas fa-bag-shopping mr-2"></i> Beli Snack Online</div>
+        <p class="footer-shop-desc">Snack kulit ayam crispy Krispi Demo kini tersedia di marketplace favorit kamu!</p>
+        <a href="#" data-tokped-link target="_blank" class="footer-shop-btn tokped">
+          <span>Tokopedia</span>
+          <i class="fas fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="#" data-shopee-link target="_blank" class="footer-shop-btn shopee">
+          <span>Shopee</span>
+          <i class="fas fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <span>© 2026 Krispi Demo. All rights reserved.</span>
+      <span>Made with <i class="fas fa-heart" style="color:#FF6B00"></i> in Kota Contoh</span>
+    </div>
+  </footer>
+
+  <!-- ── Toast ──────────────────────────────────────────── -->
+  <div id="toast" class="toast"><span id="toast-text"></span></div>
+
+  <!-- ── Floating Cart Button (mobile) ──────────────────── -->
+  <button class="floating-cart-btn" id="floating-cart-btn" onclick="bukaCartDrawer()">
+    <i class="fas fa-shopping-cart"></i>
+    <span>Keranjang</span>
+    <span class="floating-cart-badge" id="floating-cart-badge">0</span>
+  </button>
+
+  <!-- ── Mobile Cart Drawer ──────────────────────────────── -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" onclick="tutupCartDrawer()"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-handle"></div>
+    <div class="cart-drawer-head">
+      <i class="fas fa-shopping-cart" style="color:#fff;font-size:18px"></i>
+      <h2>Keranjang</h2>
+      <span class="cart-badge" id="cart-count-drawer">0 item</span>
+      <button onclick="tutupCartDrawer()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">
+        <i class="fas fa-xmark"></i>
+      </button>
+    </div>
+    <div class="cart-drawer-body">
+      <ul id="list-keranjang-drawer" class="cart-list"></ul>
+      <div class="cart-total">
+        <span class="cart-total-label">Total Pesanan</span>
+        <span class="cart-total-nominal">Rp <span id="total-harga-drawer">0</span></span>
+      </div>
+      <button class="btn-wa" onclick="bukaModalKonfirmasi()">
+        <i class="fab fa-whatsapp" style="font-size:20px"></i>
+        Pesan via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/operasional.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Mobile menu toggle untuk halaman menu
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+    document.addEventListener('click', (e) => {
+      const menu   = document.getElementById('mobile-menu');
+      const burger = document.getElementById('burger-btn');
+      if (menu && burger && !menu.contains(e.target) && !burger.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
